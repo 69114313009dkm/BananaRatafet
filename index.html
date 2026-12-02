@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTAF-ET Practice – ฝึกทำข้อสอบภาษาอังกฤษ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/"><span class="logo">✈️</span>RTAF-ET <span>Practice</span></a>
+  <div class="topright" id="topright"></div>
+</header>
+<main id="app"></main>
+<footer class="foot">แบบฝึกหัดเพื่อการเตรียมสอบด้วยตนเอง • ไม่ใช่ข้อสอบทางการ • ข้อมูลบันทึกไว้ในเครื่อง/เบราว์เซอร์นี้
+  • <a href="admin.html" style="color:inherit">🔐 ผู้ดูแลระบบ</a></footer>
+
+<script src="config.js"></script>
+<script src="data/index.js"></script>
+<script>
+  // Load every set's data file (works when opened directly from disk: no fetch needed)
+  (window.RTAF_SET_LIST || []).forEach(function (n) {
+    document.write('<script src="data/set' + String(n).padStart(2, '0') + '.js"><\/script>');
+  });
+</script>
+<script src="app.js"></script>
+</body>
+</html>

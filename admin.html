@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTAF-ET Admin – ระบบหลังบ้าน</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{
+  /* paper & ink */
+  --bg:#fffaf1; --paper:#fffdf8; --panel:#fffdf8; --panel2:#fffdf8;
+  --line:#efe6d6; --line2:#e3d6bf; --grid:rgba(150,170,210,.13);
+  --ink:#3b3850; --muted:#7a7488; --dim:#a39cae;
+  /* pastel card fills (like the Set cards) */
+  --peach:#fbe4d9; --lemon:#fcf1c4; --mint:#dcf0e4; --sky:#dfe9fb; --lilac:#e9e1f8; --rose:#f9dfe8;
+  /* note-style accents */
+  --leaf:#2f6f5b; --leaf2:#3f8a71; --hl-yellow:#fde68a; --hl-orange:#fdcf9a; --hl-pink:#fbc4d4;
+  /* categorical (validated light steps): Listening / Grammar / Reading */
+  --s1:#257de0; --s2:#f47230; --s3:#00a888;
+  --good:#1f9d55; --warn:#d48806; --crit:#dc3c3d; --accent:#2f6f5b;
+  --r:24px; color-scheme:light;
+  font-family:"Mali","Itim","Noto Sans Thai","Tahoma",system-ui,sans-serif; color:var(--ink);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;line-height:1.6;background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--leaf);font-weight:600}
+.muted{color:var(--muted)} .dim{color:var(--dim)}
+/* top */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  padding:.8rem 1.6rem;background:rgba(255,250,241,.88);backdrop-filter:blur(10px);border-bottom:2px dashed var(--line2)}
+.brand{display:flex;align-items:center;gap:.75rem}
+.logo{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;font-size:1.35rem;background:var(--lemon);border:2px solid #f3dc8a;transform:rotate(-6deg)}
+.brand h1{margin:0;font-size:1.3rem;font-weight:700;letter-spacing:.01em}
+.brand h1 span{background:linear-gradient(transparent 58%,var(--hl-pink) 58%);padding:0 .15rem}
+.brand .sub{font-size:.78rem;color:var(--muted)}
+.pills{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.4rem;border:2px solid var(--line);border-radius:999px;padding:.25rem .8rem;font-size:.8rem;color:var(--muted);background:var(--paper);white-space:nowrap}
+.pill b{color:var(--ink);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.dot.ok{background:var(--good);box-shadow:0 0 0 3px rgba(31,157,85,.18)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--crit)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:0;cursor:pointer;text-decoration:none;white-space:nowrap;
+  padding:.5rem 1.15rem;border-radius:999px;font-weight:600;font-size:.88rem;color:#fff;background:var(--leaf);
+  box-shadow:0 3px 0 #1f4f40;transition:transform .12s,box-shadow .12s,filter .12s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1f4f40}
+.btn.ghost{background:var(--paper);color:var(--ink);border:2px solid var(--line2);box-shadow:0 3px 0 var(--line)}
+.btn.ghost:hover{border-color:var(--leaf2)}
+.btn.danger{background:var(--rose);color:#b4233a;border:2px solid #f2b8c8;box-shadow:0 3px 0 #f2c6d3}
+.btn.small{padding:.28rem .75rem;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+main{max-width:1380px;margin:0 auto;padding:1.6rem 1.6rem 3rem}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.head h2{display:inline-block;font-size:1.85rem;margin:0;font-weight:700;background:linear-gradient(transparent 60%,var(--hl-yellow) 60%);padding:0 .3rem}
+.head p{margin:.35rem 0 0;color:var(--muted);font-size:.92rem}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:1.3rem;align-items:start}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:1.2rem 1.3rem;box-shadow:0 6px 0 rgba(227,214,191,.55);min-width:0}
+.panel h3{display:inline-block;margin:0;font-size:1.05rem;font-weight:700;background:linear-gradient(transparent 62%,var(--hl-orange) 62%);padding:0 .2rem}
+.panel .cap{font-size:.82rem;color:var(--muted);margin:.25rem 0 .9rem}
+.side{display:flex;flex-direction:column;gap:1.2rem;position:sticky;top:90px;background:var(--lilac);border-color:#ddd0f3}
+@media (max-width:1000px){.side{position:static}}
+.label{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:var(--leaf);border-radius:999px;padding:.12rem .75rem;margin-bottom:.6rem}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{border:2px solid var(--line2);background:var(--paper);border-radius:999px;padding:.22rem .8rem;font-size:.84rem;cursor:pointer}
+.chip.on{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:600}
+.quick{display:flex;justify-content:space-between;gap:.5rem;background:rgba(255,255,255,.7);border:2px solid rgba(255,255,255,.9);border-radius:16px;padding:.5rem .8rem;margin-bottom:.45rem;font-size:.84rem;color:var(--muted)}
+.quick b{color:var(--ink);text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.3rem}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpis .kpi:nth-child(1){background:var(--peach);border-color:#f5cdbb}
+.kpis .kpi:nth-child(2){background:var(--lemon);border-color:#f1de92}
+.kpis .kpi:nth-child(3){background:var(--mint);border-color:#bfe2cc}
+.kpis .kpi:nth-child(4){background:var(--sky);border-color:#c3d6f6}
+.kpi{position:relative;overflow:hidden}
+.kpi:after{position:absolute;right:.8rem;top:.6rem;font-size:1.6rem;opacity:.9}
+.kpis .kpi:nth-child(1):after{content:"📚"} .kpis .kpi:nth-child(2):after{content:"✏️"}
+.kpis .kpi:nth-child(3):after{content:"📝"} .kpis .kpi:nth-child(4):after{content:"⭐"}
+.kpi .k{font-size:.84rem;color:var(--muted);font-weight:600}
+.kpi .v{font-size:2.15rem;font-weight:700;margin:.2rem 0 .1rem;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:1rem;color:var(--muted);font-weight:600}
+.kpi .h{font-size:.78rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:1.3rem;margin-bottom:1.3rem}
+@media (max-width:1100px){.grid2{grid-template-columns:1fr}}
+/* charts */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{fill:var(--muted);font-size:11px;font-family:inherit}
+.grid line{stroke:#efe6d6}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:.5rem}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:.4rem;vertical-align:-1px}
+.brow{display:grid;grid-template-columns:120px 1fr 78px;align-items:center;gap:.8rem;margin:.85rem 0;font-size:.9rem}
+.brow .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:99px;background:#f3ece0;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px 99px 99px 4px}
+.empty{border:2px dashed var(--line2);border-radius:18px;padding:1.4rem;text-align:center;color:var(--muted);font-size:.9rem;background:rgba(255,255,255,.55)}
+#tip{position:fixed;z-index:60;pointer-events:none;background:#fff;color:var(--ink);border:2px solid var(--line2);border-radius:14px;padding:.45rem .7rem;font-size:.82rem;box-shadow:0 8px 24px rgba(80,60,30,.15);opacity:0;transition:opacity .1s;max-width:260px}
+#tip b{color:var(--ink)}
+/* table */
+.tablewrap{overflow:auto;max-height:520px;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:.55rem .55rem;border-bottom:1px dashed var(--line2);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--lemon);color:var(--ink);font-size:.78rem;font-weight:700;z-index:1}
+th:first-child{border-radius:12px 0 0 12px} th:last-child{border-radius:0 12px 12px 0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#fff6e6}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.1rem .55rem;border-radius:99px}
+.mini{display:inline-flex;gap:2px;vertical-align:middle}
+.mini i{display:block;height:9px;border-radius:3px}
+/* admin */
+.admin{border-color:#bfe2cc}
+.drop{border:3px dashed #a9d4bb;border-radius:22px;padding:1.6rem;text-align:center;cursor:pointer;background:var(--mint);transition:border-color .15s,background .15s,transform .15s}
+.drop.over,.drop:hover{border-color:var(--leaf);background:#cfeadb;transform:rotate(-.4deg)}
+.drop .big{font-size:2.3rem}
+.files{margin:.9rem 0;display:flex;flex-direction:column;gap:.45rem;max-height:300px;overflow:auto}
+.file{display:grid;grid-template-columns:1fr auto auto;gap:.8rem;align-items:center;border:2px solid var(--line);background:#fff;border-radius:16px;padding:.5rem .8rem;font-size:.85rem}
+.file .st{font-size:.78rem}
+.ok{color:var(--good)} .err{color:var(--crit)} .warnc{color:var(--warn)}
+.prog{height:10px;border-radius:99px;background:#f3ece0;overflow:hidden;margin:.6rem 0}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--leaf) 0 10px,var(--leaf2) 10px 20px);transition:width .3s}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(59,56,80,.35);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:6vh 1rem;overflow:auto}
+.modal.show{display:flex}
+.dialog{width:100%;max-width:440px}
+.dialog.wide{max-width:980px}
+.field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.85rem;font-size:.86rem;color:var(--muted);font-weight:600}
+.field input{background:#fff;border:2px solid var(--line2);border-radius:16px;padding:.6rem .9rem;outline:none;color:var(--ink);font-weight:400}
+.field input:focus{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(47,111,91,.12)}
+.msg{min-height:1.3em;font-size:.86rem;margin:.2rem 0 .6rem}
+.q{border:2px solid var(--line);background:#fff;border-radius:16px;padding:.7rem .95rem;margin-bottom:.55rem;font-size:.9rem}
+.q .ch{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .9rem;margin-top:.35rem;color:var(--muted)}
+.q .ch .right{color:var(--leaf);font-weight:700;background:linear-gradient(transparent 60%,var(--hl-yellow) 60%)}
+.q .note{font-size:.82rem;color:var(--muted);margin-top:.3rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:.7rem 0 0}
+.steps li{counter-increment:s;position:relative;padding:.2rem 0 .6rem 2.4rem;font-size:.92rem;color:var(--ink)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:.15rem;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--leaf);color:#fff}
+code{background:var(--lemon);padding:.05rem .4rem;border-radius:8px;font-size:.85em;font-family:Consolas,monospace}
+.toast{position:fixed;right:1.2rem;bottom:1.2rem;z-index:70;display:flex;flex-direction:column;gap:.5rem}
+.toast div{background:#fff;color:var(--ink);border:2px solid var(--line2);border-left:6px solid var(--leaf);border-radius:14px;padding:.6rem .9rem;font-size:.86rem;box-shadow:0 8px 24px rgba(80,60,30,.15);max-width:360px}
+.toast div.e{border-left-color:var(--crit)} .toast div.s{border-left-color:var(--good)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--leaf);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+.gate{max-width:470px;margin:7vh auto 0;background:var(--paper);position:relative}
+.gate:before{content:"🌈";position:absolute;left:-14px;top:-18px;font-size:2rem;transform:rotate(-12deg)}
+.gate:after{content:"🌷";position:absolute;right:-10px;bottom:-14px;font-size:1.8rem;transform:rotate(10deg)}
+.gate .icon{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:1.8rem;margin:0 auto .8rem;background:var(--peach);border:2px solid #f5cdbb;transform:rotate(-4deg)}
+.navlink{color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:600;border:2px solid var(--line2);background:var(--paper);border-radius:999px;padding:.25rem .8rem}
+.navlink:hover{border-color:var(--leaf)}
+/* soft pastel tints for the main panels, in Set-card order */
+.grid2 > .panel:nth-child(1){background:#fffdf8}
+#setup{background:var(--sky);border-color:#c3d6f6}
+.gate{text-align:center} .gate .field,.gate .msg{text-align:left}
+.top .pill{padding:.2rem .65rem;font-size:.78rem}
+@media (max-width:1560px){#pTime{display:none}}
+#sets td:nth-child(6){white-space:normal;min-width:96px;font-size:.78rem;line-height:1.3}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">✈️</div><div><h1><span>RTAF-ET Admin</span></h1><div class="sub">ระบบหลังบ้าน • คลังข้อสอบ & ผลการฝึก • Google Sheets</div></div></div>
+  <div class="pills">
+    <a class="navlink" href="index.html">← หน้าข้อสอบ</a>
+    <span class="pill" id="pConn"><span class="dot"></span>ยังไม่ได้ตั้งค่า</span>
+    <span class="pill" id="pDb">ฐานข้อมูล: <b>—</b></span>
+    <span class="pill" id="pTime">อัปเดต: <b>—</b></span>
+    <button class="btn ghost small" id="bRefresh" title="โหลดข้อมูลใหม่">⟳ รีเฟรช</button>
+    <button class="btn ghost small" id="bSettings">⚙ ตั้งค่า</button>
+    <span id="adminBox"></span>
+  </div>
+</header>
+
+<main>
+  <!-- login gate: nothing else is shown until an admin signs in -->
+  <section id="gate" class="hidden">
+    <div class="panel gate">
+      <div class="icon">🔐</div>
+      <h3 style="text-align:center;font-size:1.25rem">เข้าสู่ระบบผู้ดูแล</h3>
+      <div class="cap" style="text-align:center">หน้านี้สำหรับผู้ดูแลระบบเท่านั้น • รหัสผ่านตรวจสอบที่ Google Apps Script</div>
+      <div class="field"><label>ชื่อผู้ใช้</label><input id="lUser" autocomplete="username"></div>
+      <div class="field"><label>รหัสผ่าน</label><input id="lPass" type="password" autocomplete="current-password"></div>
+      <div class="msg err" id="lMsg"></div>
+      <button class="btn" id="bLogin" style="width:100%">เข้าสู่ระบบ</button>
+      <p style="text-align:center;margin:1rem 0 0;font-size:.85rem"><a href="index.html" class="muted">← กลับหน้าข้อสอบ</a></p>
+    </div>
+  </section>
+
+  <section id="setup" class="panel hidden" style="max-width:860px;margin:6vh auto 0">
+    <h3>เริ่มต้นใช้งาน — เชื่อมต่อ Google Apps Script</h3>
+    <ol class="steps">
+      <li>เปิด <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> → New project → วางโค้ดจากไฟล์ <code>gas/Code.gs</code> แล้วบันทึก</li>
+      <li>กดรันฟังก์ชัน <code>setup</code> หนึ่งครั้งเพื่ออนุญาตสิทธิ์ (Google Sheets / Drive)</li>
+      <li>Deploy → New deployment → ประเภท <b>Web app</b> • Execute as: <b>Me</b> • Who has access: <b>Anyone</b> → คัดลอก URL ที่ลงท้าย <code>/exec</code></li>
+      <li>ใส่ URL ในไฟล์ <code>website/config.js</code> (แนะนำ — ใช้ทั้ง 2 หน้า) หรือกดปุ่มด้านล่างเพื่อวาง URL เฉพาะเบราว์เซอร์นี้</li>
+    </ol>
+    <button class="btn" id="bSetup2" style="margin-top:.4rem">⚙ วาง URL ของ Web app</button>
+  </section>
+
+  <div id="content" class="hidden">
+  <div class="head">
+    <div><h2>ภาพรวมคลังข้อสอบ RTAF-ET</h2><p>ชุดข้อสอบที่นำเข้า • คะแนนเฉลี่ยแยก Part • แนวโน้มผลการฝึก — ข้อมูลจาก Google Sheet ผ่าน Apps Script</p></div>
+    <div class="chips" id="headPills"></div>
+  </div>
+
+  <div class="layout">
+    <aside class="side panel">
+      <div><div class="label">Part</div><div class="chips" id="fPart"></div></div>
+      <div><div class="label">สรุปย่อ</div><div id="quick"></div></div>
+      <div><div class="label">คำอธิบายสี</div>
+        <div class="legend" style="flex-direction:column;gap:.35rem;margin:0">
+          <span><i style="background:var(--s1)"></i>Part 1 Listening (1–60)</span>
+          <span><i style="background:var(--s2)"></i>Part 2 Grammar (61–80)</span>
+          <span><i style="background:var(--s3)"></i>Part 3 Reading (81–100)</span>
+        </div></div>
+    </aside>
+
+    <section>
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid2">
+        <div class="panel"><h3>แนวโน้มคะแนนเฉลี่ยรายวัน</h3><div class="cap">คะแนนเฉลี่ย (%) ของผลสอบที่ส่งเข้ามาในแต่ละวัน • 30 วันล่าสุด<span id="trendNote"></span></div><div class="chart" id="trend"></div></div>
+        <div class="panel"><h3>คะแนนเฉลี่ยแยก Part</h3><div class="cap">เฉลี่ยจากทุกผลสอบที่ส่งเข้ามา</div><div id="byPart"></div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel"><h3>ชุดข้อสอบในระบบ</h3><div class="cap">จำนวนข้อแยก Part • จำนวนครั้งที่ทำ • คะแนนเฉลี่ย — กด “📖 ดู” เพื่อดูโจทย์และเฉลย</div><div class="tablewrap" id="sets"></div></div>
+        <div class="panel"><h3>สมดุลตัวเลือกที่เป็นเฉลย</h3><div class="cap">จำนวนข้อที่เฉลยเป็น A / B / C / D (ชุดที่เลือกตามตัวกรอง)</div><div id="abcd"></div></div>
+      </div>
+
+      <!-- admin only -->
+      <div id="adminArea" class="hidden">
+        <div class="grid2">
+          <div class="panel admin">
+            <h3>🔐 นำเข้าไฟล์ข้อสอบ (ผู้ดูแลระบบ)</h3>
+            <div class="cap">รองรับ <code>setNN.json</code> (โฟลเดอร์ data) และ <code>setNN.js</code> (โฟลเดอร์ website/data) เลือกได้หลายไฟล์ — ชุดที่มีอยู่แล้วจะถูกแทนที่</div>
+            <div class="drop" id="drop"><div class="big">📂</div><b>ลากไฟล์มาวาง</b> หรือคลิกเพื่อเลือกไฟล์<div class="dim" style="font-size:.8rem">.json / .js • ไฟล์ละ 1 ชุด</div></div>
+            <input type="file" id="fileIn" accept=".json,.js,application/json,text/javascript" multiple hidden>
+            <div class="files" id="files"></div>
+            <div class="prog hidden" id="prog"><i></i></div>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+              <button class="btn" id="bImport" disabled>⬆ นำเข้าไปยัง Google Sheet</button>
+              <button class="btn ghost" id="bClear">ล้างรายการ</button>
+              <span class="msg" id="impMsg" style="margin:0"></span>
+            </div>
+          </div>
+          <div class="panel admin"><h3>บันทึกการทำงาน</h3><div class="cap">การนำเข้า / ลบ / เข้าสู่ระบบล่าสุด</div><div id="log" class="tablewrap" style="max-height:330px"></div></div>
+        </div>
+        <div class="panel admin"><h3>ผลสอบล่าสุด (50 รายการ)</h3><div class="cap">ส่งมาจากเว็บไซต์ฝึกทำข้อสอบเมื่อผู้ใช้กดส่งคำตอบแต่ละ Part</div><div class="tablewrap" id="recent"></div></div>
+      </div>
+    </section>
+  </div>
+  </div>
+</main>
+
+<!-- settings -->
+<div class="modal" id="mSettings"><div class="panel dialog" style="max-width:560px">
+  <h3>ตั้งค่าการเชื่อมต่อ</h3><div class="cap">URL ของ Google Apps Script Web app (Deploy → Web app → URL ลงท้าย <code>/exec</code>)</div>
+  <div class="field"><label>Web app URL</label><input id="sUrl" placeholder="https://script.google.com/macros/s/XXXX/exec"></div>
+  <div class="msg" id="sMsg"></div>
+  <div style="display:flex;gap:.5rem;justify-content:flex-end"><button class="btn ghost" data-close>ยกเลิก</button><button class="btn" id="bSave">ทดสอบและบันทึก</button></div>
+</div></div>
+
+<!-- question browser -->
+<div class="modal" id="mSet"><div class="panel dialog wide">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+    <div><h3 id="qTitle">—</h3><div class="cap" id="qCap" style="margin:0"></div></div>
+    <div style="display:flex;gap:.5rem;align-items:center"><div class="chips" id="qTabs"></div><button class="btn ghost small" data-close>✕ ปิด</button></div>
+  </div>
+  <div id="qBody" style="margin-top:1rem"></div>
+</div></div>
+
+<div id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var PARTS = { 1: { name: "Listening", c: "var(--s1)" }, 2: { name: "Grammar", c: "var(--s2)" }, 3: { name: "Reading", c: "var(--s3)" } };
+  var S = { url: window.RTAF_GAS_URL || localStorage.getItem("rtaf_dash_gas") || "", token: sessionStorage.getItem("rtaf_dash_token") || "",
+            data: null, part: "all", pending: [] };
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function fmt(t) { return t ? new Date(t).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }) : "—"; }
+  function toast(msg, kind) {
+    var d = document.createElement("div"); d.className = kind || ""; d.textContent = msg; $("toast").appendChild(d);
+    setTimeout(function () { d.remove(); }, 4500);
+  }
+
+  // ------------------------------------------------------------ API
+  function api(action, body) {
+    if (!S.url) return Promise.reject(new Error("ยังไม่ได้ตั้งค่า URL ของ Apps Script"));
+    var payload = Object.assign({ action: action }, body || {});
+    if (S.token && payload.token === undefined) payload.token = S.token;
+    return fetch(S.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), redirect: "follow" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        if (!j.ok && j.error === "unauthorized") { setToken(""); throw new Error("หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่"); }
+        return j;
+      });
+  }
+  function setToken(t) { S.token = t; if (t) sessionStorage.setItem("rtaf_dash_token", t); else sessionStorage.removeItem("rtaf_dash_token"); renderAdminBox(); }
+
+  // ------------------------------------------------------------ load
+  // which screen: no URL → setup • URL but not signed in → login gate • admin → dashboard
+  function applyGate() {
+    var screen = !S.url ? "setup" : !S.token ? "gate" : "content";
+    ["setup", "gate", "content"].forEach(function (id) { $(id).classList.toggle("hidden", id !== screen); });
+    if (screen === "gate") { $("lMsg").textContent = ""; setTimeout(function () { $("lUser").focus(); }, 0); }
+  }
+  function refresh() {
+    applyGate();
+    if (!S.url) { setConn("none"); S.data = null; return; }
+    setConn("load");
+    if (!S.token) {   // not signed in: only check the connection, load no data
+      return api("ping").then(function (j) { if (!j.ok) throw new Error(j.error); setConn("ok"); })
+        .catch(function (e) { setConn("bad"); toast("เชื่อมต่อไม่สำเร็จ: " + e.message, "e"); });
+    }
+    return api("summary").then(function (j) {
+      if (!j.ok) throw new Error(j.error);
+      if (!j.admin) { setToken(""); toast("หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่", "e"); return refresh(); }
+      S.data = j;
+      setConn("ok"); render();
+    }).catch(function (e) { setConn("bad"); toast("เชื่อมต่อไม่สำเร็จ: " + e.message, "e"); render(); });
+  }
+  function setConn(s) {
+    var m = { none: ['', 'ยังไม่ได้ตั้งค่า'], load: ['warn', '<span class="spin"></span> กำลังโหลด…'], ok: ['ok', 'เชื่อมต่อแล้ว'], bad: ['bad', 'เชื่อมต่อไม่ได้'] }[s];
+    $("pConn").innerHTML = (s === "load" ? "" : '<span class="dot ' + m[0] + '"></span>') + m[1];
+    if (s === "ok") $("pTime").innerHTML = 'อัปเดต: <b>' + new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) + '</b>';
+  }
+
+  // ------------------------------------------------------------ render
+  function render() {
+    var d = S.data || { sets: [], results: { count: 0, users: 0, byPart: {}, trend: [] }, hasDb: false };
+    $("pDb").innerHTML = 'ฐานข้อมูล: <b>' + (!S.url ? "—" : d.hasDb ? "Google Sheet ✓" : "ยังไม่ถูกสร้าง") + '</b>' +
+      (d.sheetUrl ? ' <a href="' + esc(d.sheetUrl) + '" target="_blank" rel="noopener">เปิด ↗</a>' : '');
+    var sets = d.sets, items = sets.reduce(function (s, x) { return s + x.items; }, 0), R = d.results;
+    $("headPills").innerHTML = '<span class="pill">ชุดข้อสอบ <b>' + sets.length + '</b></span><span class="pill">ข้อสอบ <b>' + items.toLocaleString() + '</b></span>' +
+      '<span class="pill">โหมด <b>' + (d.admin ? "ผู้ดูแลระบบ" : "ผู้ชม") + '</b></span>';
+
+    // part filter
+    $("fPart").innerHTML = [["all", "ทั้งหมด"], ["1", "Listening"], ["2", "Grammar"], ["3", "Reading"]].map(function (p) {
+      return '<button class="chip' + (S.part === p[0] ? " on" : "") + '" data-part="' + p[0] + '">' + p[1] + '</button>';
+    }).join("");
+    $("fPart").querySelectorAll("[data-part]").forEach(function (b) { b.onclick = function () { S.part = b.dataset.part; render(); }; });
+
+    // KPIs
+    var partItems = S.part === "all" ? items : sets.reduce(function (s, x) { return s + [0, x.listening, x.grammar, x.reading][+S.part]; }, 0);
+    var bp = R.byPart || {}, selAvg = S.part === "all" ? R.avgPct : (bp[S.part] || {}).avgPct, selN = S.part === "all" ? R.count : (bp[S.part] || {}).n || 0;
+    $("kpis").innerHTML =
+      kpi("ชุดข้อสอบในระบบ", sets.length, d.hasDb ? "นำเข้าล่าสุด " + fmt(latestImport(sets)) : "ยังไม่มีการนำเข้า") +
+      kpi("จำนวนข้อสอบ", partItems.toLocaleString(), S.part === "all" ? "ทุก Part รวมกัน" : "เฉพาะ " + PARTS[S.part].name) +
+      kpi("ผลสอบที่ส่งเข้ามา", (selN || 0).toLocaleString(), "จากผู้ใช้ " + (R.users || 0) + " คน") +
+      kpi("คะแนนเฉลี่ย", selAvg == null ? "—" : selAvg + "<small>%</small>", S.part === "all" ? "เฉลี่ยทุก Part" : PARTS[S.part].name);
+
+    // quick
+    var hardest = [1, 2, 3].filter(function (p) { return bp[p] && bp[p].n; }).sort(function (a, b) { return bp[a].avgPct - bp[b].avgPct; })[0];
+    var popular = sets.slice().sort(function (a, b) { return b.attempts - a.attempts; })[0];
+    $("quick").innerHTML = quick("Part ที่ยากที่สุด", hardest ? PARTS[hardest].name + " " + bp[hardest].avgPct + "%" : "—") +
+      quick("ชุดที่ทำบ่อยสุด", popular && popular.attempts ? "Set " + pad(popular.set) + " (" + popular.attempts + ")" : "—") +
+      quick("ผู้ใช้ที่ส่งผล", (R.users || 0) + " คน") + quick("สิทธิ์ของคุณ", d.admin ? "ผู้ดูแลระบบ" : "ผู้ชม");
+
+    renderTrend(R.trend || []);
+    renderByPart(bp);
+    renderSets(sets, d.admin);
+    renderAbcd(sets);
+    $("adminArea").classList.toggle("hidden", !d.admin);
+    if (d.admin) { renderRecent(d.recent || []); renderLog(d.log || []); }
+  }
+  function kpi(k, v, h) { return '<div class="panel kpi"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="h">' + esc(h) + '</div></div>'; }
+  function quick(k, v) { return '<div class="quick">' + k + '<b>' + esc(v) + '</b></div>'; }
+  function latestImport(sets) { return sets.reduce(function (m, s) { return s.importedAt && s.importedAt > m ? s.importedAt : m; }, "") || null; }
+
+  // trend line (single series, crosshair tooltip)
+  function renderTrend(tr) {
+    var el = $("trend");
+    $("trendNote").textContent = S.part !== "all" ? " (แสดงรวมทุก Part)" : "";
+    if (!tr.length) { el.innerHTML = '<div class="empty">ยังไม่มีผลสอบที่ส่งเข้ามา — ตั้งค่า <code>RTAF_GAS_URL</code> ในเว็บไซต์ฝึกทำข้อสอบ แล้วผลของแต่ละ Part จะมาแสดงที่นี่</div>'; return; }
+    var W = 640, H = 240, L = 40, Rr = 16, T = 14, B = 30, iw = W - L - Rr, ih = H - T - B;
+    var x = function (i) { return L + (tr.length === 1 ? iw / 2 : i * iw / (tr.length - 1)); }, y = function (v) { return T + ih - v / 100 * ih; };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="แนวโน้มคะแนนเฉลี่ยรายวัน"><g class="grid">';
+    [0, 25, 50, 75, 100].forEach(function (v) { s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>'; });
+    s += '</g><g class="axis">';
+    [0, 25, 50, 75, 100].forEach(function (v) { s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '%</text>'; });
+    var step = Math.max(1, Math.ceil(tr.length / 7));
+    tr.forEach(function (p, i) { if (i % step === 0 || i === tr.length - 1) s += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + p.date.slice(5).replace("-", "/") + '</text>'; });
+    s += '</g>';
+    var path = tr.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.avgPct).toFixed(1); }).join(" ");
+    s += '<path d="' + path + " L" + x(tr.length - 1) + " " + y(0) + " L" + x(0) + " " + y(0) + 'Z" fill="rgba(37,125,224,.10)"/>';
+    s += '<path d="' + path + '" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    tr.forEach(function (p, i) { s += '<circle cx="' + x(i) + '" cy="' + y(p.avgPct) + '" r="4" fill="var(--s1)" stroke="#fffdf8" stroke-width="2"/>'; });
+    s += '<line id="xh" x1="0" x2="0" y1="' + T + '" y2="' + (T + ih) + '" stroke="rgba(59,56,80,.35)" stroke-dasharray="3 3" opacity="0"/>';
+    s += '<rect x="' + L + '" y="' + T + '" width="' + iw + '" height="' + ih + '" fill="transparent" id="hit"/></svg>';
+    el.innerHTML = s;
+    var svg = el.querySelector("svg"), xh = el.querySelector("#xh");
+    el.querySelector("#hit").onmousemove = function (e) {
+      var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+      var i = Math.max(0, Math.min(tr.length - 1, Math.round(tr.length === 1 ? 0 : (px - L) / iw * (tr.length - 1)))), p = tr[i];
+      xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("opacity", 1);
+      tip(e, '<b>' + p.date + '</b><br>คะแนนเฉลี่ย <b>' + p.avgPct + '%</b><br>' + p.n + ' ผลสอบ');
+    };
+    el.querySelector("#hit").onmouseleave = function () { xh.setAttribute("opacity", 0); hideTip(); };
+  }
+  function renderByPart(bp) {
+    var any = [1, 2, 3].some(function (p) { return bp[p] && bp[p].n; });
+    if (!any) { $("byPart").innerHTML = '<div class="empty">ยังไม่มีผลสอบ</div>'; return; }
+    $("byPart").innerHTML = [1, 2, 3].map(function (p) {
+      var v = bp[p] || { n: 0, avgPct: null }, dimmed = S.part !== "all" && S.part !== String(p);
+      return '<div class="brow" style="' + (dimmed ? "opacity:.35" : "") + '" data-tip="<b>' + PARTS[p].name + '</b><br>เฉลี่ย ' + (v.avgPct == null ? "—" : v.avgPct + "%") + '<br>' + v.n + ' ผลสอบ">' +
+        '<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:' + PARTS[p].c + ';margin-right:.45rem"></i>' + PARTS[p].name + '</span>' +
+        '<div class="bar"><i style="width:' + (v.avgPct || 0) + '%;background:' + PARTS[p].c + '"></i></div><span class="val">' + (v.avgPct == null ? "—" : v.avgPct + "%") + '</span></div>';
+    }).join("") + '<div class="dim" style="font-size:.78rem">จำนวนผลสอบ: ' + [1, 2, 3].map(function (p) { return PARTS[p].name + " " + ((bp[p] || {}).n || 0); }).join(" • ") + '</div>';
+    wireTips($("byPart"));
+  }
+  function renderSets(sets, admin) {
+    if (!sets.length) {
+      $("sets").innerHTML = '<div class="empty">' + (S.url ? 'ยังไม่มีชุดข้อสอบในฐานข้อมูล — ผู้ดูแลระบบเข้าสู่ระบบแล้วนำเข้าไฟล์ (Google Sheet จะถูกสร้างอัตโนมัติในครั้งแรก)' : 'ตั้งค่าการเชื่อมต่อก่อน') + '</div>';
+      return;
+    }
+    var h = '<table><tr><th>ชุด</th><th>สัดส่วน L / G / R</th><th class="num">ข้อ</th><th class="num">ทำแล้ว</th><th class="num">เฉลี่ย</th><th>นำเข้าเมื่อ</th><th></th></tr>';
+    sets.forEach(function (s) {
+      var tot = s.items || 1;
+      h += '<tr><td><b>Set ' + pad(s.set) + '</b></td><td><span class="mini" data-tip="Listening ' + s.listening + ' • Grammar ' + s.grammar + ' • Reading ' + s.reading + '">' +
+        [[s.listening, "var(--s1)"], [s.grammar, "var(--s2)"], [s.reading, "var(--s3)"]].map(function (x) { return '<i style="width:' + (x[0] / tot * 90) + 'px;background:' + x[1] + '"></i>'; }).join("") +
+        '</span></td><td class="num">' + s.items + '</td><td class="num">' + s.attempts + '</td><td class="num">' + (s.avgPct == null ? '<span class="dim">—</span>' : s.avgPct + '%') +
+        '</td><td class="dim">' + fmt(s.importedAt) + '</td><td><button class="btn ghost small" data-view="' + s.set + '">📖 ดู</button>' +
+        (admin ? ' <button class="btn danger small" data-del="' + s.set + '">ลบ</button>' : '') + '</td></tr>';
+    });
+    $("sets").innerHTML = h + '</table>';
+    wireTips($("sets"));
+    $("sets").querySelectorAll("[data-view]").forEach(function (b) { b.onclick = function () { openSet(+b.dataset.view); }; });
+    $("sets").querySelectorAll("[data-del]").forEach(function (b) {
+      b.onclick = function () {
+        var n = +b.dataset.del;
+        if (!confirm("ลบ Set " + pad(n) + " ออกจาก Google Sheet? (ผลสอบที่ส่งมาแล้วยังอยู่)")) return;
+        b.disabled = true;
+        api("deleteSet", { set: n }).then(function (j) { if (!j.ok) throw new Error(j.error); toast("ลบ Set " + pad(n) + " แล้ว", "s"); refresh(); })
+          .catch(function (e) { toast(e.message, "e"); b.disabled = false; });
+      };
+    });
+  }
+  function renderAbcd(sets) {
+    if (!sets.length) { $("abcd").innerHTML = '<div class="empty">ยังไม่มีข้อมูล</div>'; return; }
+    var c = { A: 0, B: 0, C: 0, D: 0 };
+    sets.forEach(function (s) { "ABCD".split("").forEach(function (k) { c[k] += (s.answers || {})[k] || 0; }); });
+    var tot = c.A + c.B + c.C + c.D, max = Math.max(c.A, c.B, c.C, c.D) || 1;
+    $("abcd").innerHTML = "ABCD".split("").map(function (k) {
+      var pct = tot ? Math.round(c[k] / tot * 100) : 0;
+      return '<div class="brow" style="grid-template-columns:40px 1fr 90px" data-tip="<b>เฉลย ' + k + '</b><br>' + c[k] + ' ข้อ (' + pct + '%)"><b>' + k + '</b><div class="bar"><i style="width:' + (c[k] / max * 100) + '%;background:var(--s1)"></i></div><span class="val">' + c[k] + ' <span class="dim">· ' + pct + '%</span></span></div>';
+    }).join("") + '<div class="dim" style="font-size:.78rem">ทุกชุดรวมกัน ' + tot.toLocaleString() + ' ข้อ — ค่าที่ดีควรใกล้ 25% ทุกตัวเลือก' + (S.part !== "all" ? " (ไม่แยกตาม Part)" : "") + '</div>';
+    wireTips($("abcd"));
+  }
+  function renderRecent(rows) {
+    var list = S.part === "all" ? rows : rows.filter(function (r) { return String(r.part) === S.part; });
+    if (!list.length) { $("recent").innerHTML = '<div class="empty">ยังไม่มีผลสอบ</div>'; return; }
+    $("recent").innerHTML = '<table><tr><th>เวลา</th><th>ผู้ใช้</th><th>ชุด</th><th>Part</th><th class="num">คะแนน</th><th class="num">%</th><th class="num">นาที</th></tr>' +
+      list.map(function (r) {
+        var col = r.percent >= 70 ? "var(--good)" : r.percent >= 50 ? "var(--warn)" : "var(--crit)", lbl = r.percent >= 70 ? "ดี" : r.percent >= 50 ? "ผ่าน" : "ควรฝึก";
+        return '<tr><td class="dim">' + fmt(r.at) + '</td><td><b>' + esc(r.user) + '</b></td><td>Set ' + pad(r.set) + '</td><td><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:' + PARTS[r.part].c + ';margin-right:.4rem"></i>' + PARTS[r.part].name +
+          '</td><td class="num">' + r.score + '/' + r.total + '</td><td class="num">' + r.percent + '% <span class="tag" style="background:#f6efe2;color:' + col + '">' + lbl + '</span></td><td class="num">' + r.minutes + '</td></tr>';
+      }).join("") + '</table>';
+  }
+  function renderLog(rows) {
+    if (!rows.length) { $("log").innerHTML = '<div class="empty">ยังไม่มีบันทึก</div>'; return; }
+    var name = { import: "นำเข้า", "delete": "ลบ", login: "เข้าสู่ระบบ", create_db: "สร้าง Google Sheet" };
+    $("log").innerHTML = '<table><tr><th>เวลา</th><th>การทำงาน</th><th>ชุด</th><th>รายละเอียด</th></tr>' + rows.map(function (r) {
+      return '<tr><td class="dim">' + fmt(r.at) + '</td><td>' + esc(name[r.action] || r.action) + '</td><td>' + (r.set ? "Set " + pad(r.set) : "—") + '</td><td class="dim">' + esc(r.detail) + '</td></tr>';
+    }).join("") + '</table>';
+  }
+
+  // tooltip
+  function tip(e, html) { var t = $("tip"); t.innerHTML = html; t.style.opacity = 1; t.style.left = Math.min(e.clientX + 14, innerWidth - 270) + "px"; t.style.top = (e.clientY + 14) + "px"; }
+  function hideTip() { $("tip").style.opacity = 0; }
+  function wireTips(root) {
+    root.querySelectorAll("[data-tip]").forEach(function (el) {
+      el.onmousemove = function (e) { tip(e, el.getAttribute("data-tip")); }; el.onmouseleave = hideTip;
+    });
+  }
+
+  // ------------------------------------------------------------ question browser
+  var cache = {};
+  function openSet(n) {
+    show("mSet"); $("qTitle").textContent = "Set " + pad(n); $("qCap").textContent = "กำลังโหลดจาก Google Sheet…"; $("qBody").innerHTML = '<div class="empty"><span class="spin"></span></div>'; $("qTabs").innerHTML = "";
+    (cache[n] ? Promise.resolve({ ok: true, data: cache[n] }) : api("getSet", { set: n })).then(function (j) {
+      if (!j.ok) throw new Error(j.error);
+      cache[n] = j.data; drawSet(j.data, S.part === "all" ? 1 : +S.part);
+    }).catch(function (e) { $("qBody").innerHTML = '<div class="empty err">' + esc(e.message) + '</div>'; });
+  }
+  function drawSet(d, p) {
+    $("qTitle").textContent = d.title || "Set " + pad(d.set);
+    var its = d.items.filter(function (it) { return it.part === p; });
+    $("qCap").textContent = PARTS[p].name + " • " + its.length + " ข้อ • เฉลยแสดงเป็นสีเขียว";
+    $("qTabs").innerHTML = [1, 2, 3].map(function (q) { return '<button class="chip' + (q === p ? " on" : "") + '" data-q="' + q + '">' + PARTS[q].name + '</button>'; }).join("");
+    $("qTabs").querySelectorAll("[data-q]").forEach(function (b) { b.onclick = function () { drawSet(d, +b.dataset.q); }; });
+    var groups = {}; (d.groups || []).forEach(function (g) { groups[g.id] = g; });
+    var seen = {}, h = "";
+    its.forEach(function (it) {
+      if (it.group && !seen[it.group] && groups[it.group]) {
+        seen[it.group] = 1; var g = groups[it.group];
+        h += '<div class="q" style="background:var(--lemon);border-color:#f1de92"><b>' + esc(g.title || (g.kind === "talk" ? "Talk (" + g.id + ")" : g.id)) + '</b><div class="note" style="font-size:.85rem">' +
+          esc(g.text || (g.paragraphs || []).join(" ")) + '</div></div>';
+      }
+      var q = it.turns ? it.turns.map(function (t) { return (t.speaker === "M" ? "M: " : "W: ") + t.text; }).join(" / ") + " — Q: " + (it.question || "") : (it.stem || it.question || "");
+      h += '<div class="q"><b>' + it.number + '.</b> ' + esc(q) + '<div class="ch">' + it.choices.map(function (c, i) {
+        var k = "ABCD"[i]; return '<span class="' + (k === it.answer ? "right" : "") + '">' + k + '. ' + esc(c) + (k === it.answer ? " ✔" : "") + '</span>';
+      }).join("") + '</div>' + (it.note_th ? '<div class="note">💡 ' + esc(it.note_th) + '</div>' : '') + '</div>';
+    });
+    $("qBody").innerHTML = h || '<div class="empty">ไม่มีข้อสอบใน Part นี้</div>';
+  }
+
+  // ------------------------------------------------------------ admin: login
+  function renderAdminBox() {
+    $("adminBox").innerHTML = S.token
+      ? '<span class="pill" style="border-color:#bfe2cc;background:var(--mint)">🔐 <b>Admin</b></span> <button class="btn ghost small" id="bLogout">ออกจากระบบ</button>'
+      : '';
+    var o = $("bLogout");
+    if (o) o.onclick = function () { api("logout").catch(function () {}); setToken(""); S.data = null; toast("ออกจากระบบแล้ว"); refresh(); };
+    ["bRefresh"].forEach(function (id) { $(id).classList.toggle("hidden", !S.token); });
+  }
+  function doLogin() {
+    var b = $("bLogin"); b.disabled = true; $("lMsg").textContent = "";
+    api("login", { user: $("lUser").value.trim(), pass: $("lPass").value, token: "" }).then(function (j) {
+      b.disabled = false;
+      if (!j.ok) { $("lMsg").textContent = j.message || "เข้าสู่ระบบไม่สำเร็จ"; return; }
+      $("lPass").value = ""; setToken(j.token); toast("เข้าสู่ระบบผู้ดูแลแล้ว", "s"); refresh();
+    }).catch(function (e) { b.disabled = false; $("lMsg").textContent = e.message; });
+  }
+  $("bLogin").onclick = doLogin;
+  $("lPass").onkeydown = function (e) { if (e.key === "Enter") doLogin(); };
+
+  // ------------------------------------------------------------ admin: import
+  function parseFile(name, text) {
+    var obj = null;
+    text = text.replace(/^﻿/, "");
+    try { obj = JSON.parse(text); } catch (e) {
+      var m = text.match(/RTAF_SETS\s*\[\s*\d+\s*\]\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
+      if (!m) throw new Error("อ่านไฟล์ไม่ได้ (ไม่ใช่ JSON หรือไฟล์ setNN.js)");
+      obj = JSON.parse(m[1]);
+    }
+    if (!obj || !obj.set || !Array.isArray(obj.items)) throw new Error("ไม่พบข้อมูลชุดข้อสอบ (set / items)");
+    var bad = obj.items.filter(function (it) { return !Array.isArray(it.choices) || it.choices.length !== 4 || "ABCD".indexOf(it.answer) < 0; });
+    if (bad.length) throw new Error(bad.length + " ข้อมีตัวเลือก/เฉลยไม่ถูกต้อง");
+    return obj;
+  }
+  function addFiles(list) {
+    Array.prototype.forEach.call(list, function (f) {
+      var r = new FileReader();
+      r.onload = function () {
+        var entry = { name: f.name, size: f.size, status: "ready" };
+        try { entry.data = parseFile(f.name, String(r.result)); } catch (e) { entry.status = "error"; entry.msg = e.message; }
+        S.pending = S.pending.filter(function (x) { return !(x.data && entry.data && x.data.set === entry.data.set); });
+        S.pending.push(entry);
+        S.pending.sort(function (a, b) { return ((a.data || {}).set || 999) - ((b.data || {}).set || 999); });
+        drawFiles();
+      };
+      r.readAsText(f, "utf-8");
+    });
+  }
+  function drawFiles() {
+    var exist = {}; ((S.data || {}).sets || []).forEach(function (s) { exist[s.set] = 1; });
+    $("files").innerHTML = S.pending.map(function (x) {
+      var info = x.data ? "Set " + pad(x.data.set) + " • " + x.data.items.length + " ข้อ" + (exist[x.data.set] ? ' <span class="warnc">(จะแทนที่ของเดิม)</span>' : "") : "";
+      var st = { ready: '<span class="st muted">พร้อม</span>', error: '<span class="st err">✕ ' + esc(x.msg) + '</span>', uploading: '<span class="st"><span class="spin"></span></span>', done: '<span class="st ok">✓ นำเข้าแล้ว</span>' }[x.status];
+      return '<div class="file"><div><b>' + esc(x.name) + '</b><div class="dim" style="font-size:.76rem">' + info + '</div></div>' + st + '<span class="dim" style="font-size:.74rem">' + Math.round(x.size / 1024) + ' KB</span></div>';
+    }).join("");
+    $("bImport").disabled = !S.pending.some(function (x) { return x.status === "ready"; });
+  }
+  function doImport() {
+    var todo = S.pending.filter(function (x) { return x.status === "ready"; });
+    if (!todo.length) return;
+    $("bImport").disabled = true; $("prog").classList.remove("hidden");
+    var done = 0, created = false, sheetUrl = null, failed = 0;
+    function next(i) {
+      if (i >= todo.length) {
+        $("prog").firstChild.style.width = "100%";
+        $("impMsg").innerHTML = '<span class="ok">นำเข้าสำเร็จ ' + done + ' ชุด</span>' + (failed ? ' <span class="err">ล้มเหลว ' + failed + '</span>' : '') +
+          (sheetUrl ? ' • <a href="' + esc(sheetUrl) + '" target="_blank" rel="noopener">เปิด Google Sheet ↗</a>' : '');
+        if (created) toast("สร้าง Google Sheet “RTAF-ET Exam Database” ใน Drive ของคุณแล้ว", "s");
+        setTimeout(function () { $("prog").classList.add("hidden"); $("prog").firstChild.style.width = 0; }, 1200);
+        return refresh();
+      }
+      var x = todo[i]; x.status = "uploading"; drawFiles();
+      $("impMsg").textContent = "กำลังนำเข้า " + (i + 1) + "/" + todo.length + "…";
+      api("importSets", { sets: [x.data] }).then(function (j) {
+        if (!j.ok) throw new Error(j.error);
+        x.status = "done"; done++; created = created || j.createdDb; sheetUrl = j.sheetUrl;
+      }).catch(function (e) { x.status = "error"; x.msg = e.message; failed++; })
+        .then(function () { $("prog").firstChild.style.width = ((i + 1) / todo.length * 100) + "%"; drawFiles(); next(i + 1); });
+    }
+    next(0);
+  }
+  var drop = $("drop");
+  drop.onclick = function () { $("fileIn").click(); };
+  $("fileIn").onchange = function () { addFiles(this.files); this.value = ""; };
+  drop.ondragover = function (e) { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = function () { drop.classList.remove("over"); };
+  drop.ondrop = function (e) { e.preventDefault(); drop.classList.remove("over"); addFiles(e.dataTransfer.files); };
+  $("bImport").onclick = doImport;
+  $("bClear").onclick = function () { S.pending = []; drawFiles(); $("impMsg").textContent = ""; };
+
+  // ------------------------------------------------------------ settings & modals
+  function show(id) { $(id).classList.add("show"); }
+  function hide(id) { $(id).classList.remove("show"); }
+  document.querySelectorAll(".modal").forEach(function (m) {
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) hide(m.id); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.querySelectorAll(".modal.show").forEach(function (m) { hide(m.id); }); });
+  function openSettings() { $("sUrl").value = S.url; $("sMsg").textContent = ""; show("mSettings"); $("sUrl").focus(); }
+  $("bSettings").onclick = openSettings;
+  $("bSetup2").onclick = openSettings;
+  $("bSave").onclick = function () {
+    var u = $("sUrl").value.trim();
+    if (!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec(\?.*)?$/.test(u)) { $("sMsg").innerHTML = '<span class="err">URL ต้องเป็น https://script.google.com/macros/s/…/exec</span>'; return; }
+    $("sMsg").innerHTML = '<span class="spin"></span> กำลังทดสอบ…';
+    var old = S.url; S.url = u;
+    api("ping", { token: "" }).then(function (j) {
+      if (!j.ok) throw new Error(j.error);
+      localStorage.setItem("rtaf_dash_gas", u); hide("mSettings"); toast("เชื่อมต่อสำเร็จ", "s"); refresh();
+    }).catch(function (e) { S.url = old; $("sMsg").innerHTML = '<span class="err">เชื่อมต่อไม่ได้: ' + esc(e.message) + ' — ตรวจสอบว่า Deploy เป็น Web app และ Who has access = Anyone</span>'; });
+  };
+  $("bRefresh").onclick = refresh;
+
+  renderAdminBox();
+  render();
+  refresh();
+})();
+</script>
+</body>
+</html>
